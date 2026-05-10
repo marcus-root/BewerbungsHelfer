@@ -1,0 +1,95 @@
+﻿@model IEnumerable<BewerbungsHelfer.Models.Bewerbung>
+
+@{
+    ViewData["Title"] = "Alle Bewerbungen";
+}
+
+<h1>Alle Bewerbungen</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Unternehmen.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.BeworbenAm)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AntwortErhaltenAm)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Bewerbung item in Model)
+        {
+        <tr class="item-head">
+            <td>
+                    @Html.DisplayFor(modelItem => item.Unternehmen.Name)
+            </td>
+                <td>
+                @if(item.BeworbenAm == null)
+                {
+                        <span>-</span>
+                }
+                else
+                {
+                        @Html.DisplayFor(modelItem => item.BeworbenAm)
+                }
+            </td>
+            <td>
+                    @if (item.AntwortErhaltenAm == null)
+                    {
+                        <span>-</span>
+                    }
+                    else
+                    {
+                        @if(item.Absage)
+                        {
+                            <span class="text-danger">@Html.DisplayFor(modelItem => item.AntwortErhaltenAm)</span>
+                        }
+                        
+                    }
+            </td>
+                
+            <td>
+                <a asp-action="Delete" asp-route-id="@item.BewerbungId">Delete</a>
+            </td>
+        </tr>
+        <tr class="item-details details-closed" style="display: none;">
+            <td colspan="4">
+                <table>
+                    <tr>
+                        <td style="padding-left: 50px; padding-right: 50px;">
+                            @for (int i = 0; i < item.Unternehmen.Ansprechpartner.Count; i++)
+                            {
+                                <p>
+                                    <h6>Ansprechpartner <a asp-controller="Ansprechpartners" asp-action="Edit" asp-route-id="@item.Unternehmen.Ansprechpartner[i].AnsprechpartnerId"><i class="bi bi-pencil-square"></i></a> </h6>
+                                    @Html.DisplayFor(modelItem => item.Unternehmen.Ansprechpartner[i].Vorname)  @Html.DisplayFor(modelItem => item.Unternehmen.Ansprechpartner[i].Nachname)<br />
+                                    @Html.DisplayFor(modelItem => item.Unternehmen.Ansprechpartner[i].EMail)
+                                </p>
+                            }
+                            <p>
+                                <h6>Adresse <a asp-controller="Unternehmen" asp-action="Edit" asp-route-id="@item.Unternehmen.UnternehmenId"><i class="bi bi-pencil-square"></i></a></h6>
+                                @Html.DisplayFor(modelItem => item.Unternehmen.Straße) @Html.DisplayFor(modelItem => item.Unternehmen.Hausnummer)<br />
+                                @Html.DisplayFor(modelItem => item.Unternehmen.PLZ) @Html.DisplayFor(modelItem => item.Unternehmen.Ort)
+                            </p>
+                        </td>
+                            <td style ="padding-left: 50px; padding-right: 50px;">
+                            <h6>Links</h6>
+                            Home <a href=@item.Unternehmen.Homepage target="_blank"><i class="bi bi-box-arrow-up-right"></i></a><br />
+                            Job <a href=@item.Unternehmen.Anzeige target="_blank"><i class="bi bi-box-arrow-up-right"></i></a> 
+                        </td>
+                            <td style ="padding-left: 50px; padding-right: 50px;">
+                            <h6>Notizen <a asp-controller="Bewerbungs" asp-action="EditNotes" asp-route-id="@item.BewerbungId"><i class="bi bi-pencil-square"></i></a></h6>
+                            @Html.DisplayFor(modelItem => item.Notizen)<br />
+                            <a asp-controller="Bewerbungs" asp-action="EditDates" asp-route-id="@item.BewerbungId">Datum anpassen</a>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
